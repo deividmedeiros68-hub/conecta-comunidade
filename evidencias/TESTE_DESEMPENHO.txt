@@ -1,0 +1,32 @@
+CONECTA COMUNIDADE
+RELATÓRIO DE TESTE DE DESEMPENHO
+
+Data: 07/12/2026
+Ambiente: execução local
+Banco de dados: SQLite temporário e vazio
+Requisições HTTP GET: 200
+Trabalhadores simultâneos: 10
+
+RESULTADOS
+
+Requisições bem-sucedidas: 200
+Requisições com falha: 0
+Taxa de sucesso: 100%
+Duração total: 1,027 segundos
+Vazão: 194,7 requisições por segundo
+Tempo médio de resposta: 18,58 ms
+Mediana: 8,15 ms
+Percentil 95: 14,01 ms
+Tempo máximo de resposta: 1.024,32 ms
+
+CRITÉRIOS DE APROVAÇÃO
+
+Taxa de sucesso: 100%
+Percentil 95: até 2.000 ms
+
+RESULTADO FINAL: APROVADO
+
+O sistema atendeu aos critérios definidos
+para o teste exploratório de desempenho local.
+Os resultados não equivalem a uma validação
+de desempenho em ambiente de produção.
