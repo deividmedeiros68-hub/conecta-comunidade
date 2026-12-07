@@ -1,0 +1,19 @@
+test_01_inicio_vazio (test_api.ApiTests.test_01_inicio_vazio) ... 127.0.0.1 - - [07/Dec/2026 17:08:19] "GET /api/indicadores HTTP/1.1" 200 -
+ok
+test_02_cadastro_campanha (test_api.ApiTests.test_02_cadastro_campanha) ... 127.0.0.1 - - [07/Dec/2026 17:08:19] "POST /api/campanhas HTTP/1.1" 201 -
+127.0.0.1 - - [07/Dec/2026 17:08:19] "GET /api/campanhas HTTP/1.1" 200 -
+ok
+test_03_inscricao (test_api.ApiTests.test_03_inscricao) ... 127.0.0.1 - - [07/Dec/2026 17:08:19] "POST /api/inscricoes HTTP/1.1" 201 -
+127.0.0.1 - - [07/Dec/2026 17:08:19] "GET /api/indicadores HTTP/1.1" 200 -
+ok
+test_04_limite_vagas (test_api.ApiTests.test_04_limite_vagas) ... 127.0.0.1 - - [07/Dec/2026 17:08:19] "POST /api/inscricoes HTTP/1.1" 409 -
+ok
+test_05_validacao (test_api.ApiTests.test_05_validacao) ... 127.0.0.1 - - [07/Dec/2026 17:08:19] "POST /api/campanhas HTTP/1.1" 400 -
+ok
+test_06_static (test_api.ApiTests.test_06_static) ... 127.0.0.1 - - [07/Dec/2026 17:08:19] "GET / HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.520s
+
+OK

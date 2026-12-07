@@ -1,0 +1,37 @@
+test_full_flow (test_api.Tests.test_full_flow) ... 127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/campanhas HTTP/1.1" 401 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/login HTTP/1.1" 401 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/campanhas HTTP/1.1" 201 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/cadastro HTTP/1.1" 201 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/cadastro HTTP/1.1" 201 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/campanhas HTTP/1.1" 403 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "GET /api/relatorio HTTP/1.1" 403 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/eventos HTTP/1.1" 201 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/eventos HTTP/1.1" 400 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/inscricoes HTTP/1.1" 201 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/inscricoes HTTP/1.1" 409 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/inscricoes HTTP/1.1" 409 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "GET /api/minhas-inscricoes HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/cancelar HTTP/1.1" 404 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/cancelar HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/inscricoes HTTP/1.1" 201 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/doacoes HTTP/1.1" 201 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "GET /api/relatorio?campanha_id=1 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "GET /api/indicadores HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/inscricoes HTTP/1.1" 409 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/logout HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "GET /api/minhas-inscricoes HTTP/1.1" 401 -
+ok
+test_responses (test_api.Tests.test_responses) ... 127.0.0.1 - - [07/Dec/2026 17:09:42] "GET /api/inexistente HTTP/1.1" 404 -
+127.0.0.1 - - [07/Dec/2026 17:09:42] "POST /api/cadastro HTTP/1.1" 400 -
+ok
+test_static (test_api.Tests.test_static) ... 127.0.0.1 - - [07/Dec/2026 17:09:42] "GET / HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.986s
+
+OK

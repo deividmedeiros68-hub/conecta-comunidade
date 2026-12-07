@@ -1,0 +1,18 @@
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let user=null;
+async function api(p,d){const r=await fetch('/api/'+p,d===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!r.ok)throw Error(j.erro);return j}
+function notice(t){$('#notice').textContent=t}
+async function report(){const r=await api('relatorio?campanha_id='+encodeURIComponent($('#filter').value));$('#report').innerHTML=r.map(c=>'<article class="card"><strong>'+esc(c.titulo)+'</strong><p>'+c.eventos+' eventos · '+c.inscricoes+' inscrições ativas · '+c.doacoes+' doações · '+(c.valor_centavos/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'</p></article>').join('')||'Sem registros'}
+async function refresh(){try{
+const [u,c,e,s]=await Promise.all(['eu','campanhas','eventos','indicadores'].map(p=>api(p))); user=u;
+$('#auth').hidden=!!u;$('#session').hidden=!u;$('#who').textContent=u?u.nome+' · '+u.perfil:'';$('#admin').hidden=u?.perfil!=='admin';$('#mine').hidden=u?.perfil!=='voluntario';
+$('#stats').innerHTML=Object.entries(s).map(([k,v])=>'<article class="stat"><strong>'+v+'</strong>'+esc(k)+'</article>').join('');
+$('#campaigns').innerHTML=c.map(x=>'<article class="card"><h3>'+esc(x.titulo)+'</h3><p>'+esc(x.descricao)+'</p><p>'+esc(x.inicio)+' a '+esc(x.fim)+' · '+esc(x.status)+'</p>'+(u?.perfil==='admin'?'<button data-action="status" data-id="'+x.id+'" data-status="'+(x.status==='ativa'?'encerrada':'ativa')+'">'+(x.status==='ativa'?'Encerrar':'Reabrir')+'</button>':'')+'</article>').join('')||'<p>Nenhuma campanha.</p>';
+$('#events').innerHTML=e.map(x=>'<article class="card"><h3>'+esc(x.titulo)+'</h3><p>'+esc(x.campanha)+' · '+esc(x.local)+'</p><p>'+esc(x.data_hora.replace('T',' '))+' · '+x.inscritos+'/'+x.vagas+' vagas ocupadas</p>'+(u?.perfil==='voluntario'&&x.campanha_status==='ativa'?'<button data-action="inscricoes" data-id="'+x.id+'" '+(x.inscritos>=x.vagas?'disabled':'')+'>Inscrever-se</button>':'')+'</article>').join('')||'<p>Nenhum evento.</p>';
+document.querySelectorAll('select[name=campanha_id]').forEach(z=>{z.innerHTML=c.map(x=>'<option value="'+x.id+'">'+esc(x.titulo)+'</option>').join('')});
+if(u?.perfil==='admin'){const old=$('#filter').value;$('#filter').innerHTML='<option value="">Todas</option>'+c.map(x=>'<option value="'+x.id+'">'+esc(x.titulo)+'</option>').join('');$('#filter').value=old;await report()}
+if(u?.perfil==='voluntario'){$('#registrations').innerHTML=(await api('minhas-inscricoes')).map(x=>'<article class="card">'+esc(x.titulo)+' · '+esc(x.status)+(x.status==='confirmada'?' <button data-action="cancelar" data-id="'+x.id+'">Cancelar inscrição</button>':'')+'</article>').join('')||'Nenhuma inscrição'}
+}catch(e){notice(e.message)}}
+document.querySelectorAll('form[data-route]').forEach(f=>f.addEventListener('submit',async ev=>{ev.preventDefault();try{await api(f.dataset.route,Object.fromEntries(new FormData(f)));f.reset();notice('Operação concluída com sucesso.');await refresh()}catch(e){notice(e.message)}}));
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;try{await api(b.dataset.action,b.dataset.action==='status'?{campanha_id:b.dataset.id,status:b.dataset.status}:b.dataset.action==='cancelar'?{inscricao_id:b.dataset.id}:{evento_id:b.dataset.id});notice('Operação concluída.');await refresh()}catch(e){notice(e.message)}});
+$('#logout').onclick=async()=>{await api('logout',{});await refresh();notice('Sessão encerrada.')};$('#filter').onchange=()=>report().catch(e=>notice(e.message));refresh();
